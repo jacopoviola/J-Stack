@@ -96,6 +96,27 @@ Report actual configured model identifiers only when verified. If unavailable, s
 
 This supersedes the earlier Outcome/Flow/Status/Decision/Next presentation order; those facts are retained inside the concise result and session handoff, not added as competing headings.
 
+## Execution doctrine
+
+At assignment and resumption use the existing brief, SPEC and acceptance record. Write these six lines once or link to equivalent evidence. Send changes and pointers on handoff. Keep one integration owner. Separate the engineering task's exit from the customer outcome and release gate.
+
+1. Who benefits, the end state and the observable improvement this package delivers.
+2. Approved experience, system effect, producer/consumer and exact contract revision.
+3. Owner, isolated workspace, allowed effects, non-goals, resources and remaining correction budget.
+4. Starting state, action, visible result and persistent effect. Name the runnable check or observation, environment and evidence.
+5. Prohibited result and interruption/recovery example where applicable. Explain any omission.
+6. Completion threshold, stop condition, next owner and the specific event that unblocks work.
+
+**Stop speculative implementation.** If the owner cannot explain how success differs from failure, first resolve the gap from current sources. Allow a bounded investigation only with a question, limit and decision it will inform. Otherwise record the gap and resume condition, then continue unrelated ready work. Do not optimize beyond the agreed threshold. A restart, new branch or timer never renews authority.
+
+- Start with the user journey. Prefer the smallest change that makes the whole authorized outcome work. Pin shared interfaces before parallel work and test the integrated path. Require a measured problem or a binding obligation before adding infrastructure.
+- Record the route from a reported symptom to the actual entry point and test. Reproduce against the reported version and current candidate. Capture failure before repair where safe, fix the cause in scope, exercise the regression and adjacent boundaries, then independently review the frozen change. Challenge a consequential check with a known bad input. A repeated finding stops repair under the existing rules.
+- Use the current owner, a script or an existing skill first. Add an owner only for justified isolation, independence or throughput. Promote recurrent mistakes to narrow executable checks, with a valid control and a removal condition. Re-evaluate changed skills against unseen examples before broader use.
+- Prefer verified event changes to polling. When automating, filter and deduplicate before model use. Ignore completed, unchanged, already-owned and stopped work. Preserve mandatory schedules and safety checks. Route complex planning, ambiguous failures and consequential review to the strongest authorized fit. Prefer deterministic code or a cheaper proven authorized model for bounded execution. Compare total cost including rework. Never substitute silently.
+- Clean stale task notes and inaccurate docstrings in touched code. Retain public contracts, safety rationale, invariants, licenses, tool directives and non-obvious constraints. Keep temporary decisions in the existing work record.
+
+Evidence runs compare inputs before and after the command. Keep generated output outside the fingerprint. A mismatch invalidates the run even if the command succeeds. The check covers sampled worktree bytes only. Keep an isolated writer, pin excluded inputs separately and rerun ambiguous legacy evidence.
+
 ## Handoff
 
 For builder → reviewer and session → session.

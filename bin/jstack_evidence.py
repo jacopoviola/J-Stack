@@ -33,9 +33,18 @@ if a.cmd=='fingerprint': print(current); raise SystemExit
 if a.cmd=='run':
     cmd=a.command[1:] if a.command and a.command[0]=='--' else a.command
     if not cmd: raise SystemExit('Missing command after --')
-    t=time.time(); proc=subprocess.run(cmd,cwd=r); rec={'ts':time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime()),'label':a.label,'fingerprint':fp(r),'command':cmd,'exit_code':proc.returncode,'duration_s':round(time.time()-t,3)}; ledger(r).parent.mkdir(parents=True,exist_ok=True)
+    t=time.time(); proc=subprocess.run(cmd,cwd=r)
+    after=fp(r)
+    status=proc.returncode
+    if current!=after:
+        print('STALE: inputs changed during verification. Freeze the candidate and rerun.')
+        status=status or 3
+    rec={'ts':time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime()),'label':a.label,
+         'input_fingerprint':current,'fingerprint':after,'command':cmd,
+         'command_exit_code':proc.returncode,'exit_code':status,'duration_s':round(time.time()-t,3)}
+    ledger(r).parent.mkdir(parents=True,exist_ok=True)
     with ledger(r).open('a') as f: f.write(json.dumps(rec)+'\n')
-    raise SystemExit(proc.returncode)
+    raise SystemExit(status)
 rs=[x for x in records(r) if x.get('label')==a.label]
 if not rs: print('MISSING'); raise SystemExit(2)
 rec=rs[-1]
