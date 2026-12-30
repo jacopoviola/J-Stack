@@ -190,3 +190,6 @@ Deploy once. Run bounded production smoke checks. No self-healing deployment loo
 
 Capture user behavior, escaped defects, architecture assumptions, cost/performance surprises, product learnings, operational learnings, and new second-brain knowledge. Append history; do not rewrite it.
 
+## Optional local continuation
+
+For explicitly adopted local continuation simulations, follow [the continuation contract](CONTINUATION.md) at entry, resume and handback. Read `jstack-reconcile` from the project root. Commit one pass only for an authorized simulation event. Record the scoped result and next check, owner or stop condition. Never infer a live wake, clear a pause or use a simulated result for a gate. All other projects retain normal routing.

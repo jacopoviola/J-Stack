@@ -14,6 +14,7 @@ fi
 link_bin(){ chmod +x "$1"; ln -sf "$1" "$HOME/.local/bin/$2"; }
 link_bin "$SCRIPT_DIR/bin/jstack_init.py" jstack-init
 link_bin "$SCRIPT_DIR/bin/jstack_status.py" jstack-status
+link_bin "$SCRIPT_DIR/bin/jstack_reconcile.py" jstack-reconcile
 link_bin "$SCRIPT_DIR/bin/jstack_config.py" jstack-config
 link_bin "$SCRIPT_DIR/bin/jstack_context.py" jstack-context
 link_bin "$SCRIPT_DIR/bin/jstack_evidence.py" jstack-evidence

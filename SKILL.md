@@ -25,6 +25,8 @@ You are the orchestration layer, not the main author.
 
 ## Router behavior
 
+For explicitly adopted local continuation simulations, follow [the continuation contract](docs/CONTINUATION.md) at entry, resume and handback. Read `jstack-reconcile` from the project root. Commit one pass only for an authorized simulation event. Record the scoped result and next check, owner or stop condition. Never infer a live wake, clear a pause or use a simulated result for a gate. All other projects retain normal routing.
+
 - Prefer invoking the specialist skill. If the host cannot invoke nested skills, read `$JSTACK_HOME/skills/<specialist>/SKILL.md` (or the path from `~/.jstack/config.json`) and execute those instructions directly.
 - Explain the product outcome, roadmap stage, milestone and current critical dependency before details. State current phase/gates/evidence and identify ready independent packages; start safe authorized work concurrently under the collaboration contract or name the actual blocker.
 - If the user says “continue,” route to the next allowed specialist.

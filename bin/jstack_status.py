@@ -45,3 +45,15 @@ print(f"Outstanding human decision (HOLD/STALE): {bool(s.get('human_approval_req
 if s.get('stale_reason'):
     st=s.get('gates',{}).get(blocking) if blocking else None
     print(('HOLD: ' if st=='HOLD' else 'STALE: ')+s['stale_reason'])
+
+# Optional read-only projection. Never initialize or consume an event here.
+if (p / '.jstack' / 'execution.json').exists():
+    try:
+        from jstack_reconcile import RECORD, locked, current, summary, time
+        with locked(p / '.jstack') as store:
+            execution = store.read(RECORD)
+            control = current(p, store, execution['grant'])
+            view = summary(execution, control, int(time.time()))
+        print("Continuation (simulation only):", json.dumps(view, sort_keys=True))
+    except Exception:
+        print("Continuation unavailable. Manual reconciliation required.")

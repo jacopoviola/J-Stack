@@ -185,4 +185,6 @@ At session start/resumption load this contract and the project's agent entrypoin
 
 Explain product outcome → roadmap stage → milestone promise → connected packages → concrete action. Keep updates short: delivered/verified, current critical dependency, ready parallel work, then any exact human decision needed and its deadline. Ask directly when/why input is needed; batch related prepared choices with recommendations. Do not end with an unexplained 'the next step is yours'. Never claim to have sent a handoff or started a remote session without actually doing so.
 
+## Optional local continuation
 
+For explicitly adopted local continuation simulations, follow [the continuation contract](CONTINUATION.md) at entry, resume and handback. Read `jstack-reconcile` from the project root. Commit one pass only for an authorized simulation event. Record the scoped result and next check, owner or stop condition. Never infer a live wake, clear a pause or use a simulated result for a gate. All other projects retain normal routing.

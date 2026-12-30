@@ -51,5 +51,6 @@ Human approval is required before any change that materially affects:
 - locked UX/design behavior;
 - production release.
 
+## Optional local continuation
 
-
+For explicitly adopted local continuation simulations, follow [the continuation contract](docs/CONTINUATION.md) at entry, resume and handback. Read `jstack-reconcile` from the project root. Commit one pass only for an authorized simulation event. Record the scoped result and next check, owner or stop condition. Never infer a live wake, clear a pause or use a simulated result for a gate. All other projects retain normal routing.

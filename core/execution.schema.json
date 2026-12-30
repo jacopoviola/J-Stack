@@ -1,0 +1,156 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "J-Stack single-host execution v1",
+  "type": "object",
+  "properties": {
+    "version": {"type":"integer","enum":[1]},
+    "sequence": {"type":"integer","minimum":0},
+    "epoch": {"type":"integer","minimum":1},
+    "grant": {"$ref":"#/$defs/grant"},
+    "tasks": {"type":"object","additionalProperties":{"$ref":"#/$defs/task"}},
+    "history": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "at": {"type":"integer","minimum":0},
+          "event": {"type":"string","minLength":1},
+          "action": {"type":"string","minLength":1},
+          "epoch": {"type":"integer","minimum":1}
+        },
+        "required": ["at","event","action","epoch"],
+        "additionalProperties": false
+      }
+    },
+    "spent": {"$ref":"#/$defs/limits"},
+    "stopped": {"type":"boolean"},
+    "last": {"type":"integer","minimum":0},
+    "wake": {"type":"integer","minimum":0},
+    "progress": {"type":"integer","minimum":0},
+    "due": {"type":"integer","minimum":0},
+    "complete": {"type":"boolean"},
+    "checksum": {"type":"string","minLength":1}
+  },
+  "required": ["version","sequence","epoch","grant","tasks","history","spent","stopped","last","wake","progress","due","complete","checksum"],
+  "additionalProperties": false,
+  "$defs": {
+    "pins": {
+      "type": "object",
+      "properties": {
+        "head": {"type":"string","minLength":1},
+        "fingerprint": {"type":"string","minLength":1},
+        "state": {"type":"string","minLength":1},
+        "policy": {"type":"string","minLength":1},
+        "framework": {"type":"string","minLength":1}
+      },
+      "required": ["head","fingerprint","state","policy","framework"],
+      "additionalProperties": false
+    },
+    "limits": {
+      "type": "object",
+      "properties": {
+        "passes": {"type":"integer","minimum":0},
+        "probes": {"type":"integer","minimum":0},
+        "starts": {"type":"integer","minimum":0},
+        "observations": {"type":"integer","minimum":0},
+        "reviews": {"type":"integer","minimum":0},
+        "recoveries": {"type":"integer","minimum":0}
+      },
+      "required": ["passes","probes","starts","observations","reviews","recoveries"],
+      "additionalProperties": false
+    },
+    "grant": {
+      "type": "object",
+      "properties": {
+        "project": {"type":"string","minLength":1},
+        "goal": {"type":"string","minLength":1},
+        "generation": {"type":"integer","minimum":1},
+        "author": {"type":"string","minLength":1},
+        "alternate": {"type":"string","minLength":1},
+        "reviewer": {"type":"string","minLength":1},
+        "verifier": {"type":"string","minLength":1},
+        "decision": {"type":"string","minLength":1},
+        "start": {"type":"integer","minimum":0},
+        "expires": {"type":"integer","minimum":1},
+        "adapter": {"type":"string","enum":["local-fake"]},
+        "maxCost": {"type":"integer","enum":[0]},
+        "pins": {"$ref":"#/$defs/pins"},
+        "limits": {"$ref":"#/$defs/limits"},
+        "packages": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "criterion": {"type":"string","minLength":1},
+              "needs": {"type":"array","items":{"type":"string","minLength":1}},
+              "priority": {"type":"integer","minimum":0},
+              "corrections": {"type":"integer","minimum":0}
+            },
+            "required": ["criterion","needs","priority","corrections"],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": ["project","goal","generation","author","alternate","reviewer","verifier","decision","start","expires","adapter","maxCost","pins","limits","packages"],
+      "additionalProperties": false
+    },
+    "control": {
+      "type": "object",
+      "properties": {
+        "goal": {"type":"string","minLength":1},
+        "mode": {"type":"string","enum":["RUN","STOP","PAUSE"]},
+        "holds": {"type":"array","items":{"type":"string","minLength":1}},
+        "pins": {"$ref":"#/$defs/pins"},
+        "gates": {"type":"boolean"},
+        "capacity": {"type":"boolean"},
+        "host": {"type":"boolean"},
+        "covered": {"type":"boolean"},
+        "retryAt": {"type":"integer","minimum":0},
+        "freshUntil": {"type":"integer","minimum":0},
+        "reviewer": {"type":"boolean"},
+        "transfer": {"type":"string"}
+      },
+      "required": ["goal","mode","holds","pins","gates","capacity","host","covered","retryAt","freshUntil","reviewer","transfer"],
+      "additionalProperties": false
+    },
+    "receipt": {
+      "type": "object",
+      "properties": {
+        "package": {"type":"string","minLength":1},
+        "run": {"type":"string","minLength":1},
+        "token": {"type":"integer","minimum":1},
+        "pins": {"$ref":"#/$defs/pins"},
+        "criterion": {"type":"string","minLength":1},
+        "result": {"type":"string","enum":["transfer","submitted","pass","fail","approve","challenge"]},
+        "actor": {"type":"string","minLength":1},
+        "proof": {"type":"string","minLength":1},
+        "finding": {"type":"string"},
+        "inScope": {"type":"boolean"}
+      },
+      "required": ["package","run","token","pins","criterion","result","actor","proof","finding","inScope"],
+      "additionalProperties": false
+    },
+    "task": {
+      "type": "object",
+      "properties": {
+        "phase": {"type":"string","enum":["planned","claimed","running","submitted","checked","closed","satisfied"]},
+        "attempt": {"type":"integer","minimum":0},
+        "key": {"type":"string"},
+        "run": {"type":"string"},
+        "token": {"type":"integer","minimum":0},
+        "owner": {"type":"string","minLength":1},
+        "deadline": {"type":"integer","minimum":0},
+        "findings": {"type":"array","items":{"type":"string"}},
+        "since": {"type":"integer","minimum":0},
+        "evidence": {"type":"array","items":{"$ref":"#/$defs/receipt"}},
+        "disposition": {
+          "type": "string",
+          "enum": ["stopped","held","satisfied","closed","reconcile_only","observe","waiting","eligible"]
+        },
+        "reasons": {"type":"array","items":{"type":"string","minLength":1}}
+      },
+      "required": ["phase","attempt","key","run","token","owner","deadline","findings","since","evidence","disposition","reasons"],
+      "additionalProperties": false
+    }
+  }
+}
